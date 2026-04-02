@@ -1,0 +1,85 @@
+<section class="auth-shell">
+  <div class="auth-stage">
+    <div class="auth-panel auth-panel--intro">
+      <div>
+        <p class="auth-kicker">Build your pantry rhythm</p>
+        <h1 class="auth-heading">Create a sharper <span>shopping system</span> in minutes.</h1>
+        <p class="auth-copy">
+          Join Smart Grocery to save products, plan with confidence, and keep every weekly restock
+          feeling deliberate instead of chaotic.
+        </p>
+
+        <div class="auth-highlights">
+          <div class="auth-highlight">
+            <mat-icon>grid_view</mat-icon>
+            <div>
+              <span class="auth-highlight__title">Structured product flow</span>
+              <p>Keep categories, pricing, and product details accessible at a glance.</p>
+            </div>
+          </div>
+
+          <div class="auth-highlight">
+            <mat-icon>tune</mat-icon>
+            <div>
+              <span class="auth-highlight__title">Personalized routine</span>
+              <p>Build a list process that matches how you actually shop every week.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-metrics">
+        <div class="auth-metric">
+          <span class="auth-metric__value">3 steps</span>
+          <span class="auth-metric__label">Create your profile, browse products, and start building lists.</span>
+        </div>
+        <div class="auth-metric">
+          <span class="auth-metric__value">Zero clutter</span>
+          <span class="auth-metric__label">A cleaner interface that keeps the focus on decisions, not noise.</span>
+        </div>
+      </div>
+    </div>
+
+    <mat-card class="auth-panel auth-panel--form">
+      <div class="auth-form-header">
+        <p class="auth-kicker">Create account</p>
+        <h2>Start your Smart Grocery workspace.</h2>
+        <p class="auth-copy auth-copy--compact">
+          Set up your account and unlock a more polished way to manage products and shopping lists.
+        </p>
+      </div>
+
+      <form class="auth-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Username</mat-label>
+          <input matInput formControlName="username" placeholder="Choose a username" />
+          <mat-error *ngIf="form.get('username')?.hasError('required')">Username is required.</mat-error>
+          <mat-error *ngIf="form.get('username')?.hasError('minlength')">Use at least 3 characters.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="name@example.com" />
+          <mat-error *ngIf="form.get('email')?.hasError('required')">Email is required.</mat-error>
+          <mat-error *ngIf="form.get('email')?.hasError('email')">Enter a valid email address.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput formControlName="password" type="password" placeholder="Minimum 8 characters" />
+          <mat-error *ngIf="form.get('password')?.hasError('required')">Password is required.</mat-error>
+          <mat-error *ngIf="form.get('password')?.hasError('minlength')">Use at least 8 characters.</mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" class="auth-submit" [disabled]="form.invalid || loading">
+          <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+          <span *ngIf="!loading">Create account</span>
+        </button>
+      </form>
+
+      <div class="auth-form-footer">
+        <a class="auth-secondary-link" routerLink="/auth/login">Already have an account? Sign in.</a>
+      </div>
+    </mat-card>
+  </div>
+</section>

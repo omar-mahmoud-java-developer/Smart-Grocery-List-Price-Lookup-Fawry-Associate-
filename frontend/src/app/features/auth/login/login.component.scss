@@ -1,0 +1,32 @@
+:host {
+  display: block;
+  --auth-accent-rgb: 133, 244, 228;
+  --auth-secondary-rgb: 121, 184, 255;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.auth-submit mat-spinner {
+  color: #04141a;
+}
+
+.auth-profile-link {
+  color: var(--text-strong);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.auth-profile-link:hover {
+  color: rgb(var(--auth-accent-rgb));
+}

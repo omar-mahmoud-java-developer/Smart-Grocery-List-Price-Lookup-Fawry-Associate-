@@ -1,0 +1,79 @@
+<div class="page-header">
+  <p class="page-header__eyebrow">External sourcing</p>
+  <h1>Search TheMealDB and turn inspiration into approved catalog items.</h1>
+  <p class="page-header__summary">
+    Discover meals, review the imported product data, and approve promising entries without
+    leaving the admin workspace.
+  </p>
+</div>
+
+<div class="search-panel page-surface">
+  <div class="search-panel__intro">
+    <div>
+      <p class="search-panel__eyebrow">MealDB lookup</p>
+      <h2>Search once, review quickly, approve confidently.</h2>
+    </div>
+    <p class="search-panel__hint">Start with a cuisine, meal type, or ingredient and turn results into catalog items.</p>
+  </div>
+
+  <div class="search-bar">
+    <mat-form-field appearance="outline" class="search-input">
+      <mat-label>Search meals...</mat-label>
+      <input matInput [(ngModel)]="query" (keyup.enter)="search()" placeholder="e.g. chicken, pasta, beef" />
+      <mat-icon matSuffix>travel_explore</mat-icon>
+    </mat-form-field>
+    <button mat-raised-button color="primary" class="search-bar__button" (click)="search()" [disabled]="loading">
+      <mat-icon>search</mat-icon>
+      Search
+    </button>
+    <button
+      mat-stroked-button
+      class="search-bar__secondary"
+      (click)="bulkImport()"
+      *ngIf="results.length > 0"
+      [disabled]="loading"
+    >
+      <mat-icon>download</mat-icon>
+      Import All ({{ results.length }})
+    </button>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loading-shell page-surface">
+  <mat-spinner diameter="40"></mat-spinner>
+</div>
+
+<div *ngIf="!loading && searched && results.length === 0" class="empty-state">
+  No meals found. Try a different search term.
+</div>
+
+<div class="results-grid" *ngIf="!loading && results.length > 0">
+  <mat-card *ngFor="let product of results" class="product-card">
+    <div class="product-card__media" *ngIf="product.imageUrl">
+      <img mat-card-image [src]="product.imageUrl" [alt]="product.name" />
+      <div class="product-card__overlay"></div>
+      <div class="product-card__badges">
+        <span>{{ product.category }}</span>
+        <span>{{ product.brand || 'Imported' }}</span>
+      </div>
+    </div>
+    <mat-card-content>
+      <div class="product-card__head">
+        <div>
+          <h3>{{ product.name }}</h3>
+          <p class="category">{{ product.category }}</p>
+        </div>
+        <span class="product-card__price">${{ product.price }}</span>
+      </div>
+      <p class="details">
+        <span>{{ product.calories }} cal</span>
+        <span>{{ product.brand || 'Imported source' }}</span>
+      </p>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="approve(product)">
+        <mat-icon>check</mat-icon> Approve
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

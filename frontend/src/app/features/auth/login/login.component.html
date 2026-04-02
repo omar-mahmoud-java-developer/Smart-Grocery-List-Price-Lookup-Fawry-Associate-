@@ -1,0 +1,81 @@
+<section class="auth-shell">
+  <div class="auth-stage">
+    <div class="auth-panel auth-panel--intro">
+      <div>
+        <p class="auth-kicker">About Me</p>
+        <h1 class="auth-heading">Omar <span>Qenawy</span></h1>
+        <p class="auth-copy">
+          Senior Java Backend Developer focused on building clean backend systems, practical APIs,
+          and polished full-stack experiences that feel reliable in real production workflows.
+        </p>
+
+        <div class="auth-highlights">
+          <div class="auth-highlight">
+            <mat-icon>badge</mat-icon>
+            <div>
+              <span class="auth-highlight__title">Role</span>
+              <p>Senior Java Backend Developer with a strong focus on maintainable architecture.</p>
+            </div>
+          </div>
+
+          <div class="auth-highlight">
+            <mat-icon>mail</mat-icon>
+            <div>
+              <span class="auth-highlight__title">Email</span>
+              <p>omarqenawy1212@gmail.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-metrics">
+        <div class="auth-metric">
+          <span class="auth-metric__value">LinkedIn</span>
+          <span class="auth-metric__label">
+            <a class="auth-profile-link" href="https://www.linkedin.com/in/omar-qenawy12/" target="_blank" rel="noreferrer">
+              linkedin.com/in/omar-qenawy12
+            </a>
+          </span>
+        </div>
+        <div class="auth-metric">
+          <span class="auth-metric__value">Focus</span>
+          <span class="auth-metric__label">Java, backend architecture, APIs, and production-ready systems.</span>
+        </div>
+      </div>
+    </div>
+
+    <mat-card class="auth-panel auth-panel--form">
+      <div class="auth-form-header">
+        <p class="auth-kicker">Welcome back</p>
+        <h2>Sign in to your account.</h2>
+        <p class="auth-copy auth-copy--compact">
+          Continue where you left off and get back to your curated grocery workspace.
+        </p>
+      </div>
+
+      <form class="auth-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="name@example.com" />
+          <mat-error *ngIf="form.get('email')?.hasError('required')">Email is required.</mat-error>
+          <mat-error *ngIf="form.get('email')?.hasError('email')">Enter a valid email address.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput formControlName="password" type="password" placeholder="Enter your password" />
+          <mat-error *ngIf="form.get('password')?.hasError('required')">Password is required.</mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" class="auth-submit" [disabled]="form.invalid || loading">
+          <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+          <span *ngIf="!loading">Login</span>
+        </button>
+      </form>
+
+      <div class="auth-form-footer">
+        <a class="auth-secondary-link" routerLink="/auth/register">Need an account? Create one now.</a>
+      </div>
+    </mat-card>
+  </div>
+</section>

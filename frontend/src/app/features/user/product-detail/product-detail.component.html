@@ -1,0 +1,55 @@
+<div *ngIf="loading" class="loading-shell page-surface">
+  <mat-spinner diameter="40"></mat-spinner>
+</div>
+
+<div *ngIf="!loading && notFound" class="empty-state">
+  This product could not be loaded. Return to the products page and try another item.
+</div>
+
+<div *ngIf="!loading && product" class="detail-container">
+  <div class="page-header">
+    <p class="page-header__eyebrow">Product detail</p>
+    <h1>{{ product.name }}</h1>
+    <p class="page-header__summary">
+      Review the core details, nutrition snapshot, and pricing before adding this item to your
+      shopping list.
+    </p>
+  </div>
+
+  <button mat-button (click)="goBack()" class="back-btn">
+    <mat-icon>arrow_back</mat-icon> Back to Products
+  </button>
+
+  <mat-card class="detail-card">
+    <div class="detail-layout">
+      <div class="image-section">
+        <img [src]="product.imageUrl" [alt]="product.name" *ngIf="product.imageUrl">
+      </div>
+      <div class="info-section">
+        <mat-chip-set>
+          <mat-chip>{{ product.category }}</mat-chip>
+          <mat-chip *ngIf="product.brand">{{ product.brand }}</mat-chip>
+        </mat-chip-set>
+
+        <div class="price-section">
+          <span class="price">${{ product.price }}</span>
+        </div>
+
+        <div class="nutrition">
+          <div class="nutrition-item">
+            <span class="label">Calories</span>
+            <span class="value">{{ product.calories }} cal</span>
+          </div>
+        </div>
+
+        <button mat-raised-button color="primary" (click)="addToList()" class="add-btn">
+          <mat-icon>add_shopping_cart</mat-icon> Add to Shopping List
+        </button>
+
+        <p class="product-note" *ngIf="product.nutrients">
+          {{ product.nutrients }}
+        </p>
+      </div>
+    </div>
+  </mat-card>
+</div>

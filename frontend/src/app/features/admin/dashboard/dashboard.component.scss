@@ -1,0 +1,52 @@
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.stat-card,
+.action-card {
+  mat-card-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 160px;
+    padding: 22px;
+
+    mat-icon {
+      flex-shrink: 0;
+      width: 58px;
+      height: 58px;
+      padding: 14px;
+      border-radius: 18px;
+      font-size: 30px;
+      color: var(--accent);
+      background: rgba(133, 244, 228, 0.12);
+    }
+  }
+
+  mat-card-actions {
+    padding: 0 22px 22px;
+  }
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 0.96;
+}
+
+.stat-label {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.stat-sublabel {
+  font-size: 13px;
+  color: var(--text-muted);
+}

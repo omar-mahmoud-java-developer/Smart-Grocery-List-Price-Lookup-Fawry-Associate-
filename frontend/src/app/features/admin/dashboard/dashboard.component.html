@@ -1,0 +1,36 @@
+<div class="page-header">
+  <p class="page-header__eyebrow">Admin control room</p>
+  <h1>Keep the catalog sharp and always ready to shop.</h1>
+  <p class="page-header__summary">
+    Monitor product volume, import fresh meal ideas, and manage inventory with a more focused
+    dashboard surface.
+  </p>
+</div>
+
+<div class="dashboard-grid">
+  <mat-card class="stat-card">
+    <mat-card-content>
+      <mat-icon>inventory_2</mat-icon>
+      <div class="stat-info">
+        <span class="stat-value">{{ totalProducts }}</span>
+        <span class="stat-label">Total Products</span>
+      </div>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-button routerLink="/admin/products">View All</button>
+    </mat-card-actions>
+  </mat-card>
+
+  <mat-card class="action-card">
+    <mat-card-content>
+      <mat-icon>search</mat-icon>
+      <div class="stat-info">
+        <span class="stat-label">Search & Import</span>
+        <span class="stat-sublabel">Find meals from TheMealDB</span>
+      </div>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" routerLink="/admin/search">Search MealDB</button>
+    </mat-card-actions>
+  </mat-card>
+</div>

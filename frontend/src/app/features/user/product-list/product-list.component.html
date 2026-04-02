@@ -1,0 +1,90 @@
+<div class="page-header">
+  <p class="page-header__eyebrow">Product catalog</p>
+  <h1>Browse a sharper, calmer way to plan your next basket.</h1>
+  <p class="page-header__summary">
+    Search by name, filter by category, and add products to your list without losing momentum.
+  </p>
+</div>
+
+<div class="filters page-surface">
+  <div class="filters__intro">
+    <div>
+      <p class="filters__eyebrow">Search and refine</p>
+      <h2>Find the right products faster.</h2>
+    </div>
+    <p class="filters__hint">Use search and category together to narrow the catalog instantly.</p>
+  </div>
+
+  <div class="filters__controls">
+    <div class="filter-block filter-block--search">
+      <span class="filter-block__label">Product search</span>
+      <mat-form-field appearance="outline" class="search-input">
+        <mat-label>Search products...</mat-label>
+        <input matInput [(ngModel)]="query" (ngModelChange)="onSearch($event)" placeholder="Try beef, pasta, chicken..." />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="filter-block">
+      <span class="filter-block__label">Category</span>
+      <mat-form-field appearance="outline">
+        <mat-label>Category</mat-label>
+        <mat-select [(ngModel)]="category" (selectionChange)="onCategoryChange()">
+          <mat-option value="">All Categories</mat-option>
+          <mat-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loading-container">
+  <mat-spinner diameter="40"></mat-spinner>
+</div>
+
+<div *ngIf="!loading && products.length === 0" class="empty-state">
+  No products found.
+</div>
+
+<div class="products-grid" *ngIf="!loading && products.length > 0">
+  <mat-card *ngFor="let product of products" class="product-card">
+    <div class="product-card__media" *ngIf="product.imageUrl">
+      <img mat-card-image [src]="product.imageUrl" [alt]="product.name" />
+      <div class="product-card__overlay"></div>
+      <div class="product-card__badges">
+        <span>{{ product.category }}</span>
+        <span>{{ product.calories }} cal</span>
+      </div>
+    </div>
+    <mat-card-content>
+      <div class="product-card__content-head">
+        <div>
+          <h3>{{ product.name }}</h3>
+          <p class="category">{{ product.category }}</p>
+        </div>
+        <span class="price">${{ product.price }}</span>
+      </div>
+      <p class="product-card__summary">
+        Add this item to your basket or open the detail view for a closer look.
+      </p>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-stroked-button [routerLink]="['/user/products', product.id]">
+        <mat-icon>info</mat-icon> Details
+      </button>
+      <button mat-raised-button color="primary" (click)="addToList(product)">
+        <mat-icon>add_shopping_cart</mat-icon> Add to List
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+
+<div class="catalog-pagination page-surface" *ngIf="totalElements > 0">
+  <mat-paginator
+    [length]="totalElements"
+    [pageSize]="size"
+    [pageSizeOptions]="[5, 10, 25]"
+    [pageIndex]="page"
+    (page)="onPageChange($event)">
+  </mat-paginator>
+</div>

@@ -1,0 +1,74 @@
+<div class="app-shell" [class.app-shell--authenticated]="authService.isLoggedIn()">
+  <mat-toolbar class="toolbar" *ngIf="authService.isLoggedIn()">
+    <button mat-button class="logo" (click)="navigateByRole()">
+      <span class="logo__eyebrow">Smart Grocery</span>
+      <span class="logo__title">Curated pantry flow</span>
+    </button>
+
+    <div class="toolbar__nav">
+      <ng-container *ngIf="authService.isAdmin()">
+        <button mat-button routerLink="/admin">Dashboard</button>
+        <button mat-button routerLink="/admin/search">Search MealDB</button>
+        <button mat-button routerLink="/admin/products">Manage Products</button>
+      </ng-container>
+
+      <ng-container *ngIf="!authService.isAdmin()">
+        <button mat-button routerLink="/user/products">Products</button>
+        <button mat-button routerLink="/user/shopping-list">
+          <mat-icon>shopping_cart</mat-icon>
+          My List
+        </button>
+      </ng-container>
+    </div>
+
+    <div class="toolbar__actions">
+      <div class="username">
+        <span class="username__label">Signed in as</span>
+        <span class="username__value">{{ authService.getUsername() }}</span>
+      </div>
+      <button mat-icon-button class="logout-button" (click)="authService.logout()" matTooltip="Logout">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </div>
+  </mat-toolbar>
+
+  <main class="content" [class.content--auth]="!authService.isLoggedIn()">
+    <router-outlet></router-outlet>
+  </main>
+
+  <section class="profile-section" *ngIf="authService.isLoggedIn()">
+    <div class="profile-section__card page-surface">
+      <div class="profile-section__intro">
+        <p class="profile-section__eyebrow">
+          {{ authService.isAdmin() ? 'Admin workspace' : 'User workspace' }}
+        </p>
+        <h2>About Me</h2>
+        <p class="profile-section__summary">
+          Built by Omar Qenawy, Senior Java Backend Developer, with a focus on clean APIs,
+          production-ready systems, and polished product experiences.
+        </p>
+      </div>
+
+      <div class="profile-section__details">
+        <div class="profile-chip">
+          <span class="profile-chip__label">Name</span>
+          <strong>Omar Qenawy</strong>
+        </div>
+        <div class="profile-chip">
+          <span class="profile-chip__label">Title</span>
+          <strong>Senior Java Backend Developer</strong>
+        </div>
+        <div class="profile-chip">
+          <span class="profile-chip__label">Email</span>
+          <a href="mailto:omarqenawy1212@gmail.com">omarqenawy1212@gmail.com</a>
+        </div>
+        <div class="profile-chip">
+          <span class="profile-chip__label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/omar-qenawy12/" target="_blank" rel="noreferrer">
+            linkedin.com/in/omar-qenawy12
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
