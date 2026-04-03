@@ -37,6 +37,6 @@ public class DataInitializer implements ApplicationRunner {
             .build();
 
         userRepository.save(user);
-        log.info("{} seeded: {} / {}", role, email, rawPassword);
+        log.info("{} account seeded for {}", role, email);
     }
 }

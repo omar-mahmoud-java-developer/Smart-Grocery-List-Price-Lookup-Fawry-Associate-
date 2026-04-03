@@ -1,4 +1,4 @@
-package com.grocery.security;
+package com.grocery.config;
 
 import com.grocery.repository.UserRepository;
 import lombok.RequiredArgsConstructor;

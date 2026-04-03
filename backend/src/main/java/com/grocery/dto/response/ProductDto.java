@@ -19,7 +19,6 @@ public class ProductDto {
     private String brand;
     private Integer calories;
     private BigDecimal price;
-    private String nutrients;
     private String imageUrl;
     private boolean approved;
     private String createdAt;

@@ -1,4 +1,4 @@
-package com.grocery.security;
+package com.grocery.config;
 
 import com.grocery.entity.User;
 import io.jsonwebtoken.Claims;

@@ -40,10 +40,6 @@ public class Product {
     @Builder.Default
     private BigDecimal price = BigDecimal.valueOf(6.99);
 
-    @Column(columnDefinition = "text")
-    @Builder.Default
-    private String nutrients = "{}";
-
     @Column(length = 500)
     private String imageUrl;
 
